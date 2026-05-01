@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  war:
+    build: .
+    container_name: web-auto-researcher
+    environment:
+      - DISPLAY=:99
+    volumes:
+      - ./output:/app/output
+      - ./config:/app/config
+    # Example: run a research task
+    # command: research "minimalist UI trends 2026" --sites google,github --max 10
+    command: ["--help"]
